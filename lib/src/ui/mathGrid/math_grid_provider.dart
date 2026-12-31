@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/math_grid.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -17,6 +18,12 @@ class MathGridProvider extends GameProvider<MathGrid> {
           difficultyType: difficultyType,
         ) {
     startGame();
+  }
+
+  @override
+  void startGame() {
+    answerIndex = 0;
+    super.startGame();
   }
 
   void checkResult(int index, MathGridCellModel gridModel) {
@@ -48,9 +55,12 @@ class MathGridProvider extends GameProvider<MathGrid> {
         listOfIndex[i].isRemoved = true;
       }
       answerIndex = answerIndex + 1;
+      addPartScore();
+      GameSound.instance.correct();
       if (currentState.listForSquare
           .where((element) => !element.isRemoved)
           .isEmpty) {
+        notifyListeners();
         await Future.delayed(Duration(milliseconds: 300));
         loadNewDataIfRequired();
         answerIndex = 0;
@@ -60,6 +70,7 @@ class MathGridProvider extends GameProvider<MathGrid> {
         notifyListeners();
       } else {
         currentState.currentAnswer = currentState.getNewAnswer();
+        notifyListeners();
       }
     }
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/calculator.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -25,6 +26,7 @@ class CalculatorProvider extends GameProvider<Calculator> {
       result = result + answer;
       notifyListeners();
       if (int.parse(result) == currentState.answer) {
+        GameSound.instance.correct();
         await Future.delayed(Duration(milliseconds: 300));
         loadNewDataIfRequired();
         if (timerStatus != TimerStatus.pause) {

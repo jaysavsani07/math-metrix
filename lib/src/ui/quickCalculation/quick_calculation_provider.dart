@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/quick_calculation.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -27,6 +28,7 @@ class QuickCalculationProvider extends GameProvider<QuickCalculation> {
       result = result + answer;
       notifyListeners();
       if (int.parse(result) == currentState.answer) {
+        GameSound.instance.correct();
         await Future.delayed(Duration(milliseconds: 300));
         loadNewDataIfRequired();
         previousCurrentState = list[index - 1];
@@ -36,6 +38,8 @@ class QuickCalculationProvider extends GameProvider<QuickCalculation> {
       } else if (result.length == currentState.answer.toString().length) {
         if (currentScore > 0) {
           wrongAnswer();
+        } else {
+          GameSound.instance.wrong();
         }
       }
     }

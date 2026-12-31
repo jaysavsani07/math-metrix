@@ -11,7 +11,7 @@ description: A new Flutter application.
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.1.3+14
+version: 2.0.0+15
 
 environment:
   sdk: '>=3.0.1 <4.0.0'
@@ -20,23 +20,21 @@ dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.5
   flutter_svg: ^2.0.6
 
   get_it: ^7.6.0
   vsync_provider: ^0.5.0
   provider: ^6.0.5
   shared_preferences: ^2.5.3
-  flutter_hooks: ^0.18.6
 
   tuple: ^2.0.1
   package_info_plus: ^9.0.0
-  flutter_animate: ^4.1.1+1
   store_redirect: ^2.0.4
 
   firebase_core: ^4.2.0
   firebase_analytics: ^12.0.3
   firebase_crashlytics: ^5.0.3
+  flutter_soloud: ^4.1.7
 
 dev_dependencies:
   flutter_test:
@@ -62,21 +60,11 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/gif/
+    - assets/images/games/
+    - assets/images/pictures/
+    - assets/sounds/
 
   fonts:
-    - family: Montserrat
+    - family: Rubik
       fonts:
-        - asset: assets/fonts/Montserrat-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Montserrat-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Montserrat-Regular.ttf
-        - asset: assets/fonts/Montserrat-SemiBold.ttf
-          weight: 600
-    - family: Poppins
-      fonts:
-        - asset: assets/fonts/Poppins-Black.ttf
-          weight: 700
-        - asset: assets/fonts/Poppins-Regular.ttf
-          weight: 400
+        - asset: assets/fonts/Rubik.ttf

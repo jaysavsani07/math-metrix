@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same colours as WorldStyle.math, so the main page follows without a flash. -->
+    <color name="launch_background">#2456D6</color>
+    <color name="launch_navigation_bar">#1B44AE</color>
+</resources>

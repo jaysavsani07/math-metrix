@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/number_pyramid.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 
@@ -41,6 +42,11 @@ class NumberPyramidProvider extends GameProvider<NumberPyramid> {
     if (currentActiveCellIndex == -1) {
       return;
     }
+    if (value != "Done") {
+      // a changed brick has yet to be checked again
+      currentState.list[currentActiveCellIndex].isDone = false;
+      currentState.list[currentActiveCellIndex].isCorrect = false;
+    }
     if (value == "Back") {
       // if clear is pressed then empty existing text value and return
       currentState.list[currentActiveCellIndex].text = "";
@@ -73,7 +79,24 @@ class NumberPyramidProvider extends GameProvider<NumberPyramid> {
       currentState.list[currentActiveCellIndex].text = value;
     }
 
+    _countFinishedRow(currentState.list[currentActiveCellIndex]);
     notifyListeners();
+  }
+
+  /// Gives a point for the row of [brick] once all its numbers are right. Each
+  /// row counts one time, also when the player changes it afterwards.
+  void _countFinishedRow(NumPyramidCellModel brick) {
+    for (int row = 0; row < 7; row++) {
+      final bricks = currentState.bricksOfRow(row);
+      if (!bricks.contains(brick)) continue;
+      final isFinished = bricks.every((cell) =>
+          cell.isHint || int.tryParse(cell.text) == cell.numberOnCell);
+      if (isFinished && currentState.finishedRows.add(row)) {
+        addPartScore();
+        GameSound.instance.correct();
+      }
+      return;
+    }
   }
 
   Future<void> checkCorrectValues() async {
@@ -92,12 +115,14 @@ class NumberPyramidProvider extends GameProvider<NumberPyramid> {
     var correctVal = currentState.list.where((cell) => cell.isCorrect == true);
 
     if (correctVal.length == currentState.remainingCell) {
-      await Future.delayed(Duration(milliseconds: 300));
-      loadNewDataIfRequired();
-      if (timerStatus != TimerStatus.pause) {
-        restartTimer();
-      }
+      GameSound.instance.correct();
       notifyListeners();
+      await nextPuzzleAfter(const Duration(milliseconds: 500));
+    } else {
+      GameSound.instance.wrong();
+      // go on with the first wrong brick
+      pyramidBoxSelection(currentState.list
+          .firstWhere((cell) => !cell.isHint && !cell.isCorrect));
     }
   }
 }

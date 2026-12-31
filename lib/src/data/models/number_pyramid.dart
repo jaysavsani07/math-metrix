@@ -3,7 +3,19 @@ class NumberPyramid {
   List<NumPyramidCellModel> list;
   int remainingCell;
 
+  /// The rows that already brought a point, counted from the bottom.
+  final Set<int> finishedRows = {};
+
   NumberPyramid(this.id, this.list, this.remainingCell);
+
+  /// The bricks of [row], which is one shorter than the row under it.
+  List<NumPyramidCellModel> bricksOfRow(int row) {
+    int start = 0;
+    for (int i = 0; i < row; i++) {
+      start += 7 - i;
+    }
+    return list.sublist(start, start + 7 - row);
+  }
 }
 
 class NumPyramidCellModel {
