@@ -1,5 +1,6 @@
 import 'package:mathgame/src/data/models/picture_puzzle.dart';
 import 'package:mathgame/src/utility/math_util.dart';
+import 'package:tuple/tuple.dart';
 
 class PicturePuzzleRepository {
   static List<int> listHasCode = <int>[];
@@ -12,8 +13,13 @@ class PicturePuzzleRepository {
     List<PicturePuzzle> list = <PicturePuzzle>[];
     while (list.length < 5) {
       List<PicturePuzzleShapeList> puzzleList = <PicturePuzzleShapeList>[];
-      List<PicturePuzzleData> picturePuzzleDataList =
-          getNewShapeMatrix(level, list.length);
+      final matrix = getNewShapeMatrix(level, list.length);
+      List<PicturePuzzleData> picturePuzzleDataList = matrix.item1;
+      final third = picturePuzzleDataList[2];
+      if (third.sign1 == "*" && third.text == "0") {
+        // 1 * x - x is 0 for every x, so the last shape could be any number.
+        continue;
+      }
 
       picturePuzzleDataList
           .asMap()
@@ -57,13 +63,15 @@ class PicturePuzzleRepository {
         ]));
       });
 
-      list.add(PicturePuzzle(
-          puzzleList, int.parse(picturePuzzleDataList.last.text)));
+      list.add(PicturePuzzle(puzzleList,
+          int.parse(picturePuzzleDataList.last.text), matrix.item2));
     }
     return list;
   }
 
-  static List<PicturePuzzleData> getNewShapeMatrix(int level, int index) {
+  /// The rows of a new puzzle, and the number behind each shape.
+  static Tuple2<List<PicturePuzzleData>, Map<PicturePuzzleShapeType, int>>
+      getNewShapeMatrix(int level, int index) {
     List<PicturePuzzleData> list = <PicturePuzzleData>[];
     List<String> listDigit = <String>[];
     List<String> listSign = <String>[];
@@ -142,7 +150,9 @@ class PicturePuzzleRepository {
       list.add(getRowLast(listShape[0], listSign[0], listShape[1], listSign[1],
           listShape[2], listDigit[0], listDigit[1], listDigit[2]));
     }
-    return list;
+    return Tuple2(list, {
+      for (int i = 0; i < 3; i++) listShape[i]: int.parse(listDigit[i]),
+    });
   }
 
   static PicturePuzzleData getRowFirst(

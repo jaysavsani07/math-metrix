@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/correct_answer.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -24,6 +25,7 @@ class CorrectAnswerProvider extends GameProvider<CorrectAnswer> {
       result = answer;
       notifyListeners();
       if (int.parse(result) == currentState.answer) {
+        GameSound.instance.correct();
         await Future.delayed(Duration(milliseconds: 300));
         loadNewDataIfRequired();
         if (timerStatus != TimerStatus.pause) {
@@ -34,5 +36,11 @@ class CorrectAnswerProvider extends GameProvider<CorrectAnswer> {
         wrongAnswer();
       }
     }
+  }
+
+  /// Takes a wrong answer away again.
+  void clearResult() {
+    result = "";
+    notifyListeners();
   }
 }

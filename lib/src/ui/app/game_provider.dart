@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
 import 'dart:async';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/data/repository/magic_triangle_repository.dart';
 import 'package:mathgame/src/data/repository/math_grid_repository.dart';
@@ -27,6 +28,7 @@ class GameProvider<T> extends TimeProvider {
   late double oldScore;
   late T currentState;
   late String result;
+  bool _isDisposed = false;
 
   GameProvider({
     required TickerProvider vsync,
@@ -73,7 +75,41 @@ class GameProvider<T> extends TimeProvider {
     currentState = list[index];
   }
 
+  /// Counts a part of a puzzle that is not solved as a whole yet.
+  void addPartScore() {
+    oldScore = currentScore;
+    currentScore = currentScore + KeyUtil.partScore;
+  }
+
+  /// Lets the player see the solved puzzle for [time] while the clock waits,
+  /// then counts it and brings the next one. The clock then starts again, or
+  /// goes on where it was when it [keepsClock].
+  Future<void> nextPuzzleAfter(Duration time, {bool keepsClock = false}) async {
+    final solved = currentState;
+    holdTimer();
+    await Future.delayed(time);
+    // The player may have left or started again in the meantime.
+    if (_isDisposed || !identical(solved, currentState)) return;
+    loadNewDataIfRequired();
+    if (keepsClock) {
+      if (timerStatus != TimerStatus.pause) resumeTimer();
+    } else if (timerStatus != TimerStatus.pause) {
+      restartTimer();
+    } else {
+      // Paused: the full time is there when the player comes back.
+      reset();
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+
   void wrongAnswer() {
+    GameSound.instance.wrong();
     if (currentScore > 0) {
       oldScore = currentScore;
       currentScore = currentScore + KeyUtil.getScoreMinusUtil(gameCategoryType);

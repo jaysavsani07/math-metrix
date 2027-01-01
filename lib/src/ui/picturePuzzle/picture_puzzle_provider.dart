@@ -1,5 +1,5 @@
-import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/picture_puzzle.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
 import 'package:mathgame/src/core/app_constant.dart';
@@ -25,12 +25,8 @@ class PicturePuzzleProvider extends GameProvider<PicturePuzzle> {
       result = result + answer;
       notifyListeners();
       if (int.parse(result) == currentState.answer) {
-        await Future.delayed(Duration(milliseconds: 300));
-        loadNewDataIfRequired();
-        if (timerStatus != TimerStatus.pause) {
-          restartTimer();
-        }
-        notifyListeners();
+        GameSound.instance.correct();
+        await nextPuzzleAfter(const Duration(milliseconds: 1100));
       } else if (result.length == currentState.answer.toString().length) {
         wrongAnswer();
       }

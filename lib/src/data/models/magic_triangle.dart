@@ -15,6 +15,31 @@ class MagicTriangle {
     this.is3x3 = listGrid.length == 6 ? true : false;
   }
 
+  /// The places on each side of the small triangle.
+  static const List<List<int>> sides = [
+    [0, 1, 3],
+    [3, 4, 5],
+    [5, 2, 0],
+  ];
+
+  /// Numbers for the six places that make every side of the small triangle
+  /// right.
+  List<int> solve() =>
+      _place(const [], [for (final digit in listGrid) int.parse(digit.value)])!;
+
+  List<int>? _place(List<int> placed, List<int> left) {
+    if (left.isEmpty) {
+      final isRight = sides.every((side) =>
+          side.fold<int>(0, (sum, place) => sum + placed[place]) == answer);
+      return isRight ? placed : null;
+    }
+    for (final number in left) {
+      final result = _place([...placed, number], [...left]..remove(number));
+      if (result != null) return result;
+    }
+    return null;
+  }
+
   bool checkTotal() {
     if (is3x3) {
       int sumOfLeftSide = (int.parse(listTriangle[0].value) +

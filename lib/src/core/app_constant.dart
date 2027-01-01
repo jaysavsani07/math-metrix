@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mathgame/src/data/models/dashboard.dart';
 import 'package:tuple/tuple.dart';
-import 'app_assets.dart';
 
 enum GameCategoryType {
   CALCULATOR,
@@ -36,9 +35,6 @@ enum DialogType {
 }
 
 class KeyUtil {
-  static const IS_DARK_MODE = "isDarkMode";
-
-  static const String splash = 'Splash';
   static const String dashboard = 'Dashboard';
   static const String home = 'Home';
 
@@ -58,36 +54,17 @@ class KeyUtil {
     Dashboard(
       puzzleType: PuzzleType.MATH_PUZZLE,
       colorTuple: Tuple2(Color(0xff4895EF), Color(0xff3f37c9)),
-      opacity: 0.07,
-      icon: AppAssets.icMathPuzzle,
-      outlineIcon: AppAssets.icMathPuzzleOutline,
-      subtitle: "Each game with simple calculation with different approach.",
       title: "Math Puzzle",
-      fillIconColor: Color(0xff4895ef),
-      outlineIconColor: Color(0xff436add),
     ),
     Dashboard(
       puzzleType: PuzzleType.MEMORY_PUZZLE,
       colorTuple: Tuple2(Color(0xff9f2beb), Color(0xff560bad)),
-      opacity: 0.07,
-      icon: AppAssets.icMemoryPuzzle,
-      outlineIcon: AppAssets.icMemoryPuzzleOutline,
-      subtitle: "Memorise numbers & signs before applying calculation to them.",
       title: "Memory Puzzle",
-      fillIconColor: Color(0xff9f2beb),
-      outlineIconColor: Color(0xff560BAD),
     ),
     Dashboard(
       puzzleType: PuzzleType.BRAIN_PUZZLE,
       colorTuple: Tuple2(Color(0xfff72585), Color(0xffb5179e)),
-      opacity: 0.12,
-      icon: AppAssets.icTrainBrain,
-      outlineIcon: AppAssets.icTrainBrainOutline,
-      subtitle:
-          "Enhance logical thinking, concentration and core cognitive skills.",
       title: "Train Your Brain",
-      fillIconColor: Color(0xfff72585),
-      outlineIconColor: Color(0xffB5179E),
     ),
   ];
 
@@ -243,6 +220,10 @@ class KeyUtil {
 
   static double mathGridScore = 5;
   static double mathGridScoreMinus = 0;
+
+  /// For a part of a puzzle: a number made in Math Grid, a finished row in
+  /// Number Pyramid.
+  static double partScore = 1;
 
   static double magicTriangleScore = 5;
   static double magicTriangleScoreMinus = 0;

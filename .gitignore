@@ -151,3 +151,4 @@ app.*.symbols
 !/dev/ci/**/Gemfile.lock
 /ios/GoogleService-Info.plist
 /lib/firebase_options.dart
+/.claude/

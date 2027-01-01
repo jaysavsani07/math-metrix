@@ -35,7 +35,6 @@ class NumberPyramidRepository {
     [0, 7, 8, 9, 10, 11, 12],
     [6, 7, 12, 14, 15, 16, 17],
     [18, 19, 20, 21, 17, 7, 6],
-    [2, 3, 7, 8, 11, 12, 14],
   ];
 
   static getPyramidDataList(int level) {
@@ -70,7 +69,27 @@ class NumberPyramidRepository {
       singlePyramidList[selectedHintList[i]].isHint = true;
     }
 
+    _firstBrick(singlePyramidList).isActive = true;
+
     return new Tuple2(singlePyramidList, (27 - selectedHintList.length));
+  }
+
+  /// An empty brick with both bricks under it known, to start on, or simply the
+  /// first empty one.
+  static NumPyramidCellModel _firstBrick(List<NumPyramidCellModel> bricks) {
+    int below = 0;
+    for (int length = 7; length > 1; length--) {
+      for (int i = 0; i < length - 1; i++) {
+        final brick = bricks[below + length + i];
+        if (!brick.isHint &&
+            bricks[below + i].isHint &&
+            bricks[below + i + 1].isHint) {
+          return brick;
+        }
+      }
+      below += length;
+    }
+    return bricks.firstWhere((brick) => !brick.isHint);
   }
 
   static generateUpperLineOfPyramid(

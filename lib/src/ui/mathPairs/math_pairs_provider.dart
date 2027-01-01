@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/math_pairs.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -20,6 +21,13 @@ class MathPairsProvider extends GameProvider<MathPairs> {
     startGame();
   }
 
+  @override
+  void startGame() {
+    // A card chosen on the board before this one no longer counts.
+    first = -1;
+    super.startGame();
+  }
+
   Future<void> checkResult(Pair mathPair, int index) async {
     if (timerStatus != TimerStatus.pause) {
       if (!currentState.list[index].isActive) {
@@ -33,6 +41,7 @@ class MathPairsProvider extends GameProvider<MathPairs> {
             first = -1;
             oldScore = currentScore;
             currentScore = currentScore + KeyUtil.mathematicalPairsScore;
+            GameSound.instance.correct();
             notifyListeners();
             if (currentState.availableItem == 0) {
               await Future.delayed(Duration(milliseconds: 300));

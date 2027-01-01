@@ -21,6 +21,9 @@ class TimeProvider with ChangeNotifier {
       });
   }
 
+  /// The part of the whole time that [increase] gives back.
+  static const double bonus = 0.05;
+
   final int totalTime;
 
   DialogType dialogType = DialogType.non;
@@ -41,6 +44,11 @@ class TimeProvider with ChangeNotifier {
     timerStatus = TimerStatus.pause;
   }
 
+  /// Stops the clock without pausing the game, until it is started again.
+  void holdTimer() {
+    _animationController.stop();
+  }
+
   void resumeTimer() {
     _animationController.reverse();
     timerStatus = TimerStatus.play;
@@ -57,7 +65,7 @@ class TimeProvider with ChangeNotifier {
   }
 
   void increase() {
-    _animationController.value = _animationController.value + 0.05;
+    _animationController.value = _animationController.value + bonus;
     _animationController.reverse();
   }
 

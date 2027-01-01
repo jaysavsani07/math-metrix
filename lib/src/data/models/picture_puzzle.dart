@@ -4,6 +4,7 @@ enum PicturePuzzleQuestionItemType {
   hint,
   answer,
 }
+
 enum PicturePuzzleShapeType {
   CIRCLE,
   SQUARE,
@@ -14,7 +15,10 @@ class PicturePuzzle {
   List<PicturePuzzleShapeList> list;
   int answer;
 
-  PicturePuzzle(this.list, this.answer);
+  /// The number behind each shape.
+  Map<PicturePuzzleShapeType, int> numbers;
+
+  PicturePuzzle(this.list, this.answer, this.numbers);
 
   @override
   String toString() {

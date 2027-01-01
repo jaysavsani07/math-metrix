@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/mental_arithmetic.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -27,12 +28,14 @@ class MentalArithmeticProvider extends GameProvider<MentalArithmetic> {
       result = result + answer;
       notifyListeners();
       if (result != "-" && int.parse(result) == currentState.answer) {
-        await Future.delayed(Duration(milliseconds: 300));
-        loadNewDataIfRequired();
-        notifyListeners();
+        GameSound.instance.correct();
+        await nextPuzzleAfter(const Duration(milliseconds: 1500),
+            keepsClock: true);
       } else if (result.length == currentState.answer.toString().length) {
         if (currentScore > 0) {
           wrongAnswer();
+        } else {
+          GameSound.instance.wrong();
         }
       }
     }

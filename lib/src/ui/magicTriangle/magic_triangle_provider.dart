@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:mathgame/src/core/game_sound.dart';
 import 'package:mathgame/src/data/models/magic_triangle.dart';
 import 'package:mathgame/src/core/app_constant.dart';
 import 'package:mathgame/src/ui/app/game_provider.dart';
@@ -18,6 +19,12 @@ class MagicTriangleProvider extends GameProvider<MagicTriangle> {
           difficultyType: difficultyType,
         ) {
     startGame();
+  }
+
+  @override
+  void startGame() {
+    selectedTriangleIndex = 0;
+    super.startGame();
   }
 
   void inputTriangleSelection(int index, MagicTriangleInput input) {
@@ -58,14 +65,13 @@ class MagicTriangleProvider extends GameProvider<MagicTriangle> {
       if (currentState.availableDigit == 0) {
         // check if total of triangle is as per given answer
         if (currentState.checkTotal()) {
-          await Future.delayed(Duration(milliseconds: 300));
-          loadNewDataIfRequired();
+          GameSound.instance.correct();
           selectedTriangleIndex = 0;
-
-          if (timerStatus != TimerStatus.pause) {
-            restartTimer();
-          }
           notifyListeners();
+          await nextPuzzleAfter(const Duration(milliseconds: 650));
+          return;
+        } else {
+          GameSound.instance.wrong();
         }
       }
       notifyListeners();

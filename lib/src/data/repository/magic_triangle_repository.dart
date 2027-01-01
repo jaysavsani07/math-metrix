@@ -87,7 +87,7 @@ class MagicTriangleRepository {
     for (int i = 0; i < length; i++) {
       inputList.add(MagicTriangleInput(false, ""));
     }
-    inputList[0].isActive = false;
+    inputList[0].isActive = true;
     return inputList;
   }
 }

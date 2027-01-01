@@ -4,14 +4,13 @@
 <br />
 <p align="center">
   <a href="https://github.com/jaysavsani07/math-metrix">
-    <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
+    <img src="store/play_store_icon_512.png" width="128" alt="Math Matrix app icon">
   </a>
 
   <h3 align="center">Math Matrix : Train Your Brain, Improve Math Skill</h3>
 
   <p align="center">
-    <a href="https://apps.apple.com/us/app/math-matrix-a-math-game/id1511125332?ls=1"><img src="https://github.com/Volorf/Badges/blob/master/App%20Store/App%20Store%20Badge.png" height="60" alt="App Store" title="Math Matrix"/></a>
-    <a href="https://play.google.com/store/apps/details?id=com.nividata.mathmatrix"><img src="https://github.com/Volorf/Badges/blob/master/Google%20Play/Google%20Play%20Badge.png" height="60" alt="Google Play" title="Math Matrix"/></a>
+    <a href="https://play.google.com/store/apps/details?id=com.nividata.mathmatrix"><img src="store/badge_google_play.png" height="50" alt="Google Play" title="Math Matrix"/></a>
   </p>
 </p>
 
@@ -19,40 +18,86 @@
   <p align="center">
     <a href="https://github.com/nividata-consultancy/math-riddle-free"><img src="screenshots/Math-Riddle_Banner.png" height="120" alt="Github" title="Math Riddle"/></a>
   </p>
-<h3 align="center">Math Matrix is a Math Game that tries to improvise your math skills in a fun way.</h3>
+<h3 align="center">11 quick math games that train your brain, for all ages.</h3>
 <br />
 
-| <img src="screenshots/1.webp"> | <img src="screenshots/2.webp"> | <img src="screenshots/3.webp"> | <img src="screenshots/6.webp">  | <img src="screenshots/5.webp"> | <img src="screenshots/7.webp"> |
-|:-------------------------------------------------------------------------------------------:|:---:|:---:|:---:|:---:|:---:|
+<p align="center">
+  <img src="store/feature_graphic_1024x500.png" alt="Math Matrix: quick math games">
+</p>
 
-Simple math games to learn, improve you math skills. This game is easy to play and target everyone from kids to adults. Every level is design in a way to challenge your mind at every step. 
+## Screenshots
 
-## This game is divided in 3 main categories 
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="screenshots/main_page.webp" width="180" alt="Main page"><br>Main page</td>
+    <td align="center" width="25%"><img src="screenshots/calculator.webp" width="180" alt="Calculator"><br>Calculator</td>
+    <td align="center" width="25%"><img src="screenshots/picture_puzzle.webp" width="180" alt="Picture puzzle"><br>Picture puzzle</td>
+    <td align="center" width="25%"><img src="screenshots/math_grid.webp" width="180" alt="Math grid"><br>Math grid</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="screenshots/number_pyramid.webp" width="180" alt="Number pyramid"><br>Number pyramid</td>
+    <td align="center" width="25%"><img src="screenshots/magic_triangle.webp" width="180" alt="Magic triangle"><br>Magic triangle</td>
+    <td align="center" width="25%"><img src="screenshots/mathematical_pairs.webp" width="180" alt="Mathematical pairs"><br>Mathematical pairs</td>
+    <td align="center" width="25%"><img src="screenshots/new_best_score.webp" width="180" alt="New best score"><br>New best score</td>
+  </tr>
+</table>
 
-**Math Puzzle** - This category revolves around basic calculation like addition, subtraction, division and multiplication. Each game in this category includes simple calculation with different approach. So you're playing with numbers and signs while fighting with time.
+## What's new in 2.0.0
 
-**Memory Puzzle** - This category focuses on not just calculation but to memorize numbers and signs before applying calculation to them. It tries to engage you in a way to solve this calculation with recalling numbers and signs in gradual manner.
+- A new look for the whole app, with big, colourful blocks
+- New sounds and background music
+- Math Grid gives a point for every number you make
+- Number Pyramid gives a point for every row you finish
+- Mental Arithmetic shows the answer step by step
+- Clearer rules, hints and score screens
+- A new app icon and start screen
 
-**Train Your Brain** - Train your Brain tries to enhance your logical thinking with keeping time in mind. There can single or multiple ways to reach your query but you need to find best possible ways to earn best score.
+## The games
 
-Overall all this puzzle tries to engage you in a different way to improve your memory, attention, speed, reaction, concentration, logic and more. With each level it becomes more and more complex and try to take best out of you.
+The games are in 3 groups. Every game has a clock, and your best score is saved on your phone.
 
-### Games in Math Puzzle
-**1) Calculator** : A simple calculation of addition, subtraction, division and multiplication. You'll be given an equation and you need to find correct answer in 5 seconds.<br />
-**2) Guess the sign** : You need to complete equation by placing correct sign between two numbers to reach to the given answer. <br />
-**3) Correct Answer** : You'll be given 4 options and one incomplete equation with answer. You need to place correct number to complete given equation.<br />
-**4) Quick Calculation** : It's same like calculator where you need to perform basic equation but you're racing with time.Faster you answer, more time will be given and more equation you can solve .You need to fight with time to reach to break your own high score.
+### Math Puzzle
 
-### Games in Memory Puzzle
-**1) Mental Arithmetic** : Numbers and signs will be shown one by one for few seconds, you need to remember those and give correct answer. This focuses on your memory and calculation at same time.<br />
-**2) Square Root** : You need to find Square root of number for given options. With each increasing level you'll be having tough equation to solve.<br />
-**3) Mathematical pairs** : One card have equation while other card have correct answer, but this will be places randomly in Grid. You need to select equation and correct answer to remove it from Grid.<br />
-**4) Math Grid** : You'll be given an answer and a 9x9 grid. You need to select numbers from grid one by one to reach the given number. Find the best possible way to solve max answer from 9x9 grid.<br />
+Quick sums with plus, minus, times and divide.
 
-### Games in Train Your Brain
-**1) Magic Triangle** : This is 3x3 and 4x4 triangle where you need to place 6 number in a way that sum of each side should be equal to given number.<br />
-**2) Picture Puzzle** : Each shape represents a number. You need find number related to each shape and solve the last equation.<br />
-**3) Number Pyramid** : In a number pyramid, the numbers on the lower layers determine the numbers above them. Sum of two consecutive cell would be placed on top cell.<br />
+| Game | How to play |
+|---|---|
+| **Calculator** | Solve the sum before the block lands. |
+| **Guess the sign** | Tap the missing sign before the block lands. |
+| **Correct answer** | Tap the missing number before the block lands. |
+| **Quick calculation** | One long clock. Solve as many sums as you can. Each right answer gives you a little more time. |
+
+### Memory Puzzle
+
+Keep numbers and signs in your head while you solve.
+
+| Game | How to play |
+|---|---|
+| **Mental arithmetic** | Numbers and signs come one at a time. Solve them in your head, from left to right: 2 + 4 ÷ 2 = 3. |
+| **Square root** | Find the number that, times itself, makes the number shown. For √9 it is 3. |
+| **Mathematical pairs** | Match each sum with its answer until all the cards are gone. |
+| **Math grid** | Tap numbers in the 9 × 9 grid that add up to the number on the block. |
+
+### Train Your Brain
+
+Puzzles that need a little more thinking.
+
+| Game | How to play |
+|---|---|
+| **Magic triangle** | Place the numbers so that every side adds up to the number in the middle. |
+| **Picture puzzle** | Each picture hides a number. Find the answer of the last row. |
+| **Number pyramid** | Each brick is the sum of the two bricks under it. Fill the whole pyramid. |
+
+## Run the app
+
+You need [Flutter](https://docs.flutter.dev/get-started/install).
+
+```
+flutter pub get
+flutter run
+```
+
+Android builds read the signing key from `android/key.properties`, which is not in this repository. Create that file with your own `storePassword`, `keyPassword`, `keyAlias` and `storeFile` before you build for Android.
 
 ## ⚠️ Warning: This Repository is for Learning Purposes Only ⚠️
 Dear users,
@@ -110,7 +155,7 @@ TextButton(
 ```
 
 ## Built With
-This application built [Flutter](https://flutter.dev/). Flutter is cross-platform open source mobile framework built by Google. Flutter use Dart as a primary language which is highly scalable and easy codebase.
+Math Matrix is built with [Flutter](https://flutter.dev/), a free, open source toolkit from Google for making apps for many kinds of devices from one codebase. Flutter apps are written in Dart.
 * [Getting started with Flutter](https://flutter.dev/docs).
 * [Dart](https://dart.dev/)
 
@@ -141,7 +186,7 @@ Contributions are what make the open source community such an amazing place to b
 [Mehul Makwana](https://www.linkedin.com/in/mehul-makwana-430326b9/)
 
 <!-- ACKNOWLEDGEMENTS -->
-## This app using following awesome open source libraries
+## Open source libraries used in this app
 
 * [provider](https://pub.dev/packages/provider)
 * [vsync_provider](https://pub.dev/packages/vsync_provider)
@@ -149,4 +194,8 @@ Contributions are what make the open source community such an amazing place to b
 * [shared_preferences](https://pub.dev/packages/shared_preferences)
 * [flutter_svg](https://pub.dev/packages/flutter_svg)
 * [tuple](https://pub.dev/packages/tuple)
-* [package_info](https://pub.dev/packages/package_info)
+* [package_info_plus](https://pub.dev/packages/package_info_plus)
+* [store_redirect](https://pub.dev/packages/store_redirect)
+* [flutter_soloud](https://pub.dev/packages/flutter_soloud)
+
+The font is [Rubik](https://fonts.google.com/specimen/Rubik), free under the Open Font License.
