@@ -10,8 +10,7 @@
   <h3 align="center">Math Matrix : Train Your Brain, Improve Math Skill</h3>
 
   <p align="center">
-    <a href="https://apps.apple.com/us/app/math-matrix-a-math-game/id1511125332?ls=1"><img src="https://github.com/Volorf/Badges/blob/master/App%20Store/App%20Store%20Badge.png" height="60" alt="App Store" title="Math Matrix"/></a>
-    <a href="https://play.google.com/store/apps/details?id=com.nividata.mathmatrix"><img src="https://github.com/Volorf/Badges/blob/master/Google%20Play/Google%20Play%20Badge.png" height="60" alt="Google Play" title="Math Matrix"/></a>
+    <a href="https://play.google.com/store/apps/details?id=com.nividata.mathmatrix"><img src="store/badge_google_play.png" height="50" alt="Google Play" title="Math Matrix"/></a>
   </p>
 </p>
 
@@ -28,13 +27,20 @@
 
 ## Screenshots
 
-| <img src="screenshots/1.webp" alt="Main page"> | <img src="screenshots/2.webp" alt="Calculator"> | <img src="screenshots/3.webp" alt="Picture puzzle"> | <img src="screenshots/4.webp" alt="Math grid"> |
-|:---:|:---:|:---:|:---:|
-| Main page | Calculator | Picture puzzle | Math grid |
-
-| <img src="screenshots/5.webp" alt="Number pyramid"> | <img src="screenshots/6.webp" alt="Magic triangle"> | <img src="screenshots/7.webp" alt="Mathematical pairs"> | <img src="screenshots/8.webp" alt="New best score"> |
-|:---:|:---:|:---:|:---:|
-| Number pyramid | Magic triangle | Mathematical pairs | New best score |
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="screenshots/main_page.webp" width="180" alt="Main page"><br>Main page</td>
+    <td align="center" width="25%"><img src="screenshots/calculator.webp" width="180" alt="Calculator"><br>Calculator</td>
+    <td align="center" width="25%"><img src="screenshots/picture_puzzle.webp" width="180" alt="Picture puzzle"><br>Picture puzzle</td>
+    <td align="center" width="25%"><img src="screenshots/math_grid.webp" width="180" alt="Math grid"><br>Math grid</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="screenshots/number_pyramid.webp" width="180" alt="Number pyramid"><br>Number pyramid</td>
+    <td align="center" width="25%"><img src="screenshots/magic_triangle.webp" width="180" alt="Magic triangle"><br>Magic triangle</td>
+    <td align="center" width="25%"><img src="screenshots/mathematical_pairs.webp" width="180" alt="Mathematical pairs"><br>Mathematical pairs</td>
+    <td align="center" width="25%"><img src="screenshots/new_best_score.webp" width="180" alt="New best score"><br>New best score</td>
+  </tr>
+</table>
 
 ## What's new in 2.0.0
 
